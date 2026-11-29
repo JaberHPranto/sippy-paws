@@ -1,7 +1,7 @@
 -- Sippy Paws · Supabase schema
 -- Run in Supabase → SQL Editor. Safe to re-run.
 
--- ── profiles: one row per account. role = 'owner' for Pranto, 'her' for Rizu ──
+-- ── profiles: one row per account. role = 'owner' for the cheerer, 'her' for the app's user ──
 create table if not exists public.profiles (
   id uuid primary key references auth.users on delete cascade,
   email text not null,
@@ -31,7 +31,7 @@ create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
 
 -- ── app_state: the whole app state per person (journal included). PRIVATE. ──
--- Only the person themself can read or write their row. Pranto cannot read Rizu's.
+-- Only the person themself can read or write their row. The owner cannot read the user's.
 create table if not exists public.app_state (
   user_id uuid primary key references auth.users on delete cascade,
   state jsonb not null,
@@ -42,7 +42,7 @@ drop policy if exists "own state" on public.app_state;
 create policy "own state" on public.app_state for all
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 
--- ── shared: things Pranto sets for her (coupons, special cards). Everyone reads, owner writes ──
+-- ── shared: things the owner sets for the user (coupons, special cards). Everyone reads, owner writes ──
 create table if not exists public.shared (
   key text primary key check (key in ('coupons', 'specials')),
   value jsonb not null,
@@ -54,7 +54,7 @@ create policy "signed-in read" on public.shared for select using (auth.uid() is 
 drop policy if exists "owner writes" on public.shared;
 create policy "owner writes" on public.shared for all using (public.is_owner()) with check (public.is_owner());
 
--- ── inbox: her wishes + coupon redemptions, delivered to Pranto ──
+-- ── inbox: the user's wishes + coupon redemptions, delivered to the owner ──
 create table if not exists public.inbox (
   id bigint generated always as identity primary key,
   from_user uuid not null references auth.users on delete cascade default auth.uid(),
@@ -94,5 +94,5 @@ create policy "own subs" on public.push_subscriptions for all
 --   );
 -- $$);
 --
--- Make Pranto the owner (after he signs in once):
+-- Make the cheerer the owner (after they sign in once):
 -- update public.profiles set role = 'owner' where email = 'PRANTO_EMAIL';
