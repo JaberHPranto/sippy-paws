@@ -23,7 +23,7 @@ Most water trackers are a number and a nag. Sippy Paws is for people who forget 
 - **Bao the panda and Miso the cat live in the app with you.** They're happy when you're on track, sad when you fall behind, and celebrate when you reach your goal. You can rename them to whatever you like.
 - **Reminders that know when to stay quiet.** You only hear from them when you're actually behind, during the hours you chose, and not right after you've had a drink.
 - **Small wins add up.** Every drink, journal entry and finished task earns paw points, which you spend on outfits for your buddies and collectible cards.
-- **It's yours.** No ads, no tracking, no account needed. Your journal stays private.
+- **It's yours.** No ads, no account needed, and what you log stays private.
 
 ## A day with Sippy Paws
 
@@ -117,10 +117,10 @@ On iPhone, keep the ringer on if you want to hear the sound effects; they're mut
 
 ## Your data and privacy
 
-- **Without an account,** everything stays in the browser on that one phone. Nothing is sent anywhere.
+- **Without an account,** everything you log stays in the browser on that one phone.
 - **With an account,** your data is backed up to the Supabase project of whoever runs the installation, and syncs between your devices. Database rules make your water, journal and outfits readable **only by you**.
 - **The owner** (the person who runs the installation, if that's not you) can send you coupons and cards and see your outfit wishes and redeemed coupons. They **can't** read your journal or anything else.
-- No analytics, no ads, no tracking.
+- **No ads.** The site counts anonymous page visits with [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy): no cookies, no personal identifiers, and it never sees your water, journal or to-dos. If you self-host somewhere other than Vercel, it simply doesn't run.
 
 ## Host your own
 
@@ -153,7 +153,7 @@ You get the full app, with data kept in the browser. To install it on a phone it
 
 <br>
 
-**Stack:** Next.js (App Router) · TypeScript · Serwist (service worker) · motion · Hugeicons · Supabase (auth, Postgres, row-level security, pg_cron) · web-push · Vercel
+**Stack:** Next.js (App Router) · TypeScript · Serwist (service worker) · motion · Hugeicons · Supabase (auth, Postgres, row-level security, pg_cron) · web-push · Vercel (hosting and Web Analytics)
 
 The service worker only runs in a production build (`npm run build && npm start`); `npm run dev` is fine for UI work. The build uses `--webpack` because Serwist needs it.
 

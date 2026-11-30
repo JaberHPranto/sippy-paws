@@ -96,7 +96,7 @@ export const FAQ = [
   },
   {
     q: "Is my journal private?",
-    a: "Yes. Without an account it never leaves your phone. With an account, database rules make your water, journal and outfits readable only by you. There's no analytics, advertising or tracking.",
+    a: "Yes. Without an account it never leaves your phone. With an account, database rules make your water, journal and outfits readable only by you. There are no ads. The site only counts anonymous page visits (no cookies, nothing you log in the app).",
   },
   {
     q: "Can I host my own copy?",

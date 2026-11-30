@@ -77,9 +77,10 @@ export default function About() {
       <section className="card">
         <h2>Your data and privacy</h2>
         <p>
-          Without an account, everything stays in your browser on that phone and nothing is sent anywhere.
+          Without an account, everything you log stays in your browser on that phone.
           With an account, your data is backed up and syncs between your devices, and database rules make your water,
-          journal and outfits readable only by you. No analytics, no ads, no tracking.
+          journal and outfits readable only by you. There are no ads. The site counts anonymous page visits with
+          Vercel Web Analytics, which uses no cookies and never sees your water, journal or to-dos.
         </p>
       </section>
 

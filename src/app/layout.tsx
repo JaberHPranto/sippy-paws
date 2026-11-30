@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/fredoka";
 import "@fontsource-variable/nunito";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { FEATURES, SITE, SITE_URL, jsonLd } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -81,6 +82,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
         {children}
+        {/* Anonymous, cookieless page-view counts (Vercel Web Analytics). Never sees what you log in the app. */}
+        <Analytics />
       </body>
     </html>
   );

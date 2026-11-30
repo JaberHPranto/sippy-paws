@@ -43,7 +43,9 @@ Copy `.env.example` to `.env.local` and fill everything in (Supabase keys are un
    Set `NEXT_PUBLIC_SITE_URL` to your final address (e.g. `https://your-sippy-paws.vercel.app`, or your own
    domain). Link previews, the sitemap and search metadata use it.
 3. Deploy. Note the URL, e.g. `https://your-sippy-paws.vercel.app`.
-4. In Supabase **Authentication → URL Configuration**, set Site URL to that address.
+4. Optional: in the Vercel project open **Analytics → Enable** to see anonymous page-view counts
+   (cookieless; the code is already in the app and does nothing until you enable it).
+5. In Supabase **Authentication → URL Configuration**, set Site URL to that address.
 
 ## 4. Reminder schedule
 In the Supabase SQL Editor (replace both placeholders):
