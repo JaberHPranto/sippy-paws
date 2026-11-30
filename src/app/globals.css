@@ -548,3 +548,29 @@ input[type=email]{border:2px solid var(--line);border-radius:14px;padding:12px;f
 .ob-range{-webkit-appearance:none;appearance:none;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--blue) var(--v,40%),var(--blue2) var(--v,40%));outline:none;margin:10px 0}
 .ob-range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--blue);box-shadow:0 2px 8px rgba(58,154,214,.35)}
 .ob-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+
+/* ---------- about page (server-rendered, for people and search engines) ---------- */
+.about{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+.about h1{font-size:44px;margin:14px 0 6px;text-align:center}
+.about h1 span{color:var(--pink)}
+.about h2{font-family:var(--fd);font-size:20px;font-weight:600;margin:0 0 10px}
+.about a{color:#c2556b;font-weight:700}
+.about-hero{text-align:center}
+.about-stage{border-radius:28px;overflow:hidden;background:var(--blue2);box-shadow:var(--shadow);max-width:420px;margin:0 auto}
+.about-stage svg{display:block;width:100%;height:auto}
+.about-lead{font-size:17px;line-height:1.55;margin:8px auto 18px;max-width:520px}
+.about-cta{display:inline-block;text-decoration:none;color:#fff!important;padding:14px 26px;margin-bottom:8px}
+.about-features{margin:0;display:grid;gap:14px}
+.about-features dt{font-weight:800}
+.about-features dd{margin:2px 0 0;line-height:1.5;color:#5d505b}
+.about-list{margin:0;padding-left:18px;line-height:1.6}
+.about-list li{margin:4px 0}
+.about p{line-height:1.55;margin:0}
+.about-faq{border-top:2px solid var(--line);padding:12px 0}
+.about-faq:first-of-type{border-top:0}
+.about-faq summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.about-faq summary::-webkit-details-marker{display:none}
+.about-faq summary::after{content:"+";color:var(--pink);font-size:22px;line-height:1}
+.about-faq[open] summary::after{content:"\2212"}
+.about-faq p{margin-top:8px;color:#5d505b}
+.about-foot{text-align:center;margin-top:20px}

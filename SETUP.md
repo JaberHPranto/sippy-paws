@@ -40,6 +40,8 @@ Copy `.env.example` to `.env.local` and fill everything in (Supabase keys are un
 ## 3. Deploy (Vercel)
 1. Fork this repo, then import your fork at vercel.com/new. Framework: Next.js (detected).
 2. Add every variable from `.env.local` under **Settings → Environment Variables**.
+   Set `NEXT_PUBLIC_SITE_URL` to your final address (e.g. `https://your-sippy-paws.vercel.app`, or your own
+   domain). Link previews, the sitemap and search metadata use it.
 3. Deploy. Note the URL, e.g. `https://your-sippy-paws.vercel.app`.
 4. In Supabase **Authentication → URL Configuration**, set Site URL to that address.
 
